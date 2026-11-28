@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PROGRAMMING0510 | ゲーム制作ホームページ</title>
+<style>
+:root{--bg:#fafafa;--surface:#fff;--text:#111318;--sub:#6b7280;--line:#e8e8ec;--accent:#4f46e5;--accent2:#ec4899;--glow:rgba(79,70,229,.14);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0f;--surface:#14141c;--text:#f4f4f7;--sub:#9a9aab;--line:#24242f;--accent:#8b83ff;--accent2:#f472b6;--glow:rgba(139,131,255,.18)}}
+:root[data-theme="dark"]{--bg:#0a0a0f;--surface:#14141c;--text:#f4f4f7;--sub:#9a9aab;--line:#24242f;--accent:#8b83ff;--accent2:#f472b6;--glow:rgba(139,131,255,.18)}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.8;font-family:-apple-system,BlinkMacSystemFont,"Inter","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1040px;margin:auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:700;letter-spacing:-.01em}
+nav a{color:var(--sub);text-decoration:none;margin-left:22px;font-size:.9rem;transition:color .2s}
+nav a:hover{color:var(--text)}
+main{max-width:1040px;margin:auto;padding:0 24px 80px}
+.hero{padding:110px 0 80px;position:relative}
+.hero::before{content:"";position:absolute;inset:-40px -10% auto;height:380px;background:radial-gradient(ellipse at 30% 40%,var(--glow),transparent 65%);z-index:-1}
+.eyebrow{display:inline-block;font-size:.8rem;color:var(--sub);border:1px solid var(--line);background:var(--surface);padding:4px 14px;border-radius:99px;margin-bottom:24px}
+h1{font-size:clamp(2.4rem,9vw,5.2rem);line-height:1.05;letter-spacing:-.04em;margin:0 0 22px;font-weight:800}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:520px;color:var(--sub);font-size:1.1rem;margin:0 0 32px}
+.cta{display:inline-block;padding:12px 28px;border-radius:99px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600;font-size:.95rem;transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+h2{font-size:clamp(1.5rem,4vw,2rem);letter-spacing:-.02em;margin:84px 0 24px}
+h2 small{display:block;font-size:.8rem;font-weight:500;color:var(--accent);letter-spacing:.08em;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px var(--glow)}
+.card h3{margin:10px 0 6px;font-size:1.15rem;letter-spacing:-.01em}
+.card p{margin:0 0 16px;color:var(--sub);font-size:.95rem}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--sub)}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e}
+.tag.w::before{background:#f59e0b}
+.link{color:var(--accent);text-decoration:none;font-weight:600;font-size:.92rem}
+.link:hover{text-decoration:underline}
+ul.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ul.list li{padding:18px 4px;border-bottom:1px solid var(--line);display:flex;gap:24px;flex-wrap:wrap}
+time{color:var(--sub);font-size:.88rem;min-width:96px;font-variant-numeric:tabular-nums}
+.card time{display:block}
+details{border-bottom:1px solid var(--line);padding:16px 4px}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--sub);font-weight:400;font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--sub)}
+.yt-card{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.yt-icon{width:64px;height:64px;border-radius:18px;background:#ff0033;display:grid;place-items:center;flex:none}
+.yt-btn{display:inline-block;padding:10px 24px;border-radius:99px;background:#ff0033;color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;transition:transform .2s}
+.yt-btn:hover{transform:translateY(-2px)}
+.gh-icon{width:64px;height:64px;border-radius:18px;background:#24292f;border:1px solid var(--line);color:#fff;display:grid;place-items:center;flex:none;font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:1.05rem}
+.gh-btn{display:inline-block;padding:10px 24px;border-radius:99px;background:#24292f;border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;transition:transform .2s}
+.gh-btn:hover{transform:translateY(-2px)}
+footer{text-align:center;color:var(--sub);font-size:.82rem;padding:32px 20px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<div class="logo">PROGRAMMING0510</div>
+<nav><a href="#works">作品</a><a href="#news">ニュース</a><a href="#diary">開発日記</a><a href="#github">リンク</a><a href="#faq">FAQ</a></nav>
+</div>
+</header>
+<main>
+<section class="hero">
+<span class="eyebrow">PRODUCTION PROGRAMMING0510</span>
+<h1>ゲームを、<br><span>つくる。</span></h1>
+<p class="lead">PROGRAMMING0510 は、ブラウザで遊べるゲームを制作しています。</p>
+<a class="cta" href="#works">作品を見る</a>
+</section>
+
+<section id="works">
+<h2><small>WORKS</small>作品</h2>
+<div class="grid">
+<div class="card">
+<span class="tag">公開中</span>
+<h3>コロコロボールゲーム</h3>
+<p>ボールを転がして遊ぶブラウザゲーム。現在 ver.2.01 を公開しています。</p>
+<a class="link" href="#">公式サイトへ →</a>
+</div>
+<div class="card">
+<span class="tag w">制作中</span>
+<h3>カラフルタイピングゲーム</h3>
+<p>複数の入力方法に対応したタイピングゲームです。</p>
+</div>
+</div>
+</section>
+
+<section id="github">
+<h2><small>LINKS</small>リンク</h2>
+<div class="grid">
+
+</div>
+<div class="card yt-card">
+<div class="gh-icon" aria-hidden="true">&lt;/&gt;</div>
+<div>
+<h3>GitHub</h3>
+<p>ゲームのソースコードを公開しています。</p>
+<a class="gh-btn" href="https://github.com/programming0510" target="_blank" rel="noopener">GitHub で見る</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="news">
+<h2><small>NEWS</small>ニュース</h2>
+<ul class="list">
+<li><time datetime="2026-11-25">2026.11.25</time><span>コロコロボールゲーム ver.2.01 を公開しました。</span></li>
+<li><time datetime="2026-11-25">2026.11.25</time><span>カラフルタイピングゲームの開発を開始しました。</span></li>
+</ul>
+</section>
+
+<section id="diary">
+<h2><small>DEV DIARY</small>開発日記</h2>
+<div class="grid">
+<div class="card">
+<time datetime="2026-11-25">2026.11.25</time>
+<h3>ver.2.01 の改良</h3>
+<p>モバイル端末でプレイできるように改良しました。</p>
+</div>
+<div class="card">
+<time datetime="2026-11-25">2026.11.25</time>
+<h3>カラフルタイピングゲームの制作開始</h3>
+<p>カラフルタイピングゲームの公開準備中です。</p>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<h2><small>FAQ</small>よくある質問</h2>
+<details><summary>遊ぶのに料金はかかりますか?</summary><p>ブラウザ上で遊べます。最新の案内は公式サイトをご確認ください。</p></details>
+<details><summary>不具合を見つけたら?</summary><p>programming0510@gmail.com までご連絡ください。</p></details>
+<details><summary>次の更新はいつですか?</summary><p>最新情報はニュースでお知らせします。</p></details>
+</section>
+</main>
+<footer>© 2026 PROGRAMMING0510</footer>
+</body>
+</html>
